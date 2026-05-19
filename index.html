@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tarbak Hub - Portal Kelas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; margin: 0; color: #2d3436; overflow-x: hidden; background: linear-gradient(-45deg, #74ebd5, #9face6, #fbc2eb, #a18cd1); background-size: 400% 400%; animation: gradientBG 15s ease infinite; min-height: 100vh; }
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        
+        header { background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid rgba(255, 255, 255, 0.3); padding: 15px 20px; text-align: left; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05); transform: translateZ(0); }
+        header h2 { margin: 0; font-size: 22px; font-weight: 700; color: #fff; text-shadow: 1px 1px 2px rgba(0,0,0,0.2); }
+        header p { margin: 2px 0 0 0; font-size: 11px; color: #f1f2f6; font-weight: 600; }
+        .menu-tiga { position: absolute; right: 20px; top: 20px; background: rgba(255,255,255,0.3); border: none; color: white; font-size: 20px; cursor: pointer; padding: 5px 12px; border-radius: 8px; backdrop-filter: blur(5px); transition: transform 0.2s; }
+        
+        nav { display: flex; overflow-x: auto; white-space: nowrap; padding: 15px 10px 5px 10px; margin: 0 10px; gap: 10px; }
+        nav::-webkit-scrollbar { display: none; }
+        nav button { background: rgba(255, 255, 255, 0.4); border: 1px solid rgba(255, 255, 255, 0.5); color: #2d3436; padding: 10px 20px; cursor: pointer; font-size: 13px; font-weight: 600; border-radius: 20px; backdrop-filter: blur(5px); transition: 0.3s; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        nav button.active { background: #fff; color: #6c5ce7; box-shadow: 0 8px 20px rgba(108, 92, 231, 0.2); transform: translateY(-2px); }
+        
+        .container { padding: 15px; max-width: 800px; margin: auto; }
+        .section { display: none; }
+        .section.active { display: block; animation: zoomIn 0.3s ease; }
+        @keyframes zoomIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        
+        .card, .info-box { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px); border-radius: 20px; padding: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); border: 1px solid rgba(255, 255, 255, 0.5); margin-bottom: 20px; }
+        .info-box { border-left: 6px solid; }
+        
+        h3 { margin: 0 0 15px 0; font-size: 18px; color: #2d3436; border-bottom: 2px dashed #dfe6e9; padding-bottom: 10px; }
+        h4 { margin: 0 0 10px 0; font-size: 15px; }
+        
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .stat-box { padding: 15px; border-radius: 15px; text-align: center; color: white; box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+        .stat-siswa { background: linear-gradient(135deg, #6dd5ed, #2193b0); }
+        .stat-kas { background: linear-gradient(135deg, #56ab2f, #a8e063); }
+        .stat-val { font-size: 22px; font-weight: 700; margin-top: 5px; }
+        
+        label { font-size: 12px; font-weight: 700; color: #636e72; display: block; margin-top: 12px; text-transform: uppercase; }
+        input, select { width: 100%; padding: 14px; margin: 8px 0 10px 0; border: 2px solid #edf2f7; border-radius: 10px; font-size: 14px; background-color: #f8fafc; font-family: 'Poppins', sans-serif; outline: none; }
+        .btn-submit { width: 100%; padding: 15px; background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: white; border: none; border-radius: 12px; font-weight: 700; font-size: 15px; margin-top: 10px; box-shadow: 0 8px 20px rgba(108, 92, 231, 0.3); font-family: 'Poppins', sans-serif; cursor: pointer; }
+        
+        table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; margin-top: 10px; }
+        th { background: #f1f2f6; color: #2d3436; padding: 12px; text-align: left; font-size: 11px; }
+        td { padding: 12px; border-bottom: 1px solid #f1f2f6; }
+        
+        .badge-l { background: #e3f2fd; color: #1976d2; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: bold;}
+        .badge-p { background: #fce4ec; color: #c2185b; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: bold;}
+        
+        .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: 1999; backdrop-filter: blur(3px); }
+        .sidebar { position: fixed; top: 0; right: 0; transform: translateX(100%); width: 280px; height: 100%; background: rgba(255,255,255,0.95); backdrop-filter: blur(15px); box-shadow: -10px 0 30px rgba(0,0,0,0.1); transition: 0.3s; z-index: 2000; display: flex; flex-direction: column; }
+        .sidebar-header { padding: 25px 20px; background: linear-gradient(135deg, #a18cd1, #fbc2eb); color: white; font-size: 18px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+        .sidebar-close { background: rgba(255,255,255,0.3); border: none; color: white; font-size: 18px; cursor: pointer; width: 32px; height: 32px; border-radius: 50%; }
+        .sidebar button.item-menu { background: none; border: none; padding: 18px 20px; text-align: left; font-size: 15px; font-weight: 600; color: #2d3436; border-bottom: 1px solid #f1f2f6; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+
+        .custom-footer { background: rgba(255, 255, 255, 0.85); border-radius: 20px; padding: 20px; margin-top: 30px; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.5); }
+        .footer-sosmed { display: flex; gap: 20px; margin-bottom: 20px; align-items: center; }
+        .footer-sosmed a { color: #2d3436; font-size: 26px; text-decoration: none; }
+        .map-wrapper iframe { width: 100%; height: 160px; border-radius: 12px; border: none; margin-bottom: 15px;}
+        .footer-copyright { font-size: 10px; color: #b2bec3; text-align: center; }
+        .footer-copyright a { color: #6c5ce7; text-decoration: none; font-weight: bold; }
+
+        .pop-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: 3000; justify-content: center; align-items: center; padding: 20px; }
+        .modal-card { background: #fff; border-radius: 20px; width: 100%; max-width: 480px; max-height: 75vh; overflow-y: auto; padding: 22px; }
+        .modal-head { display: flex; justify-content: space-between; border-bottom: 2px dashed #dfe6e9; padding-bottom: 12px; margin-bottom: 15px; }
+        .modal-body { font-size: 12px; line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>Tarbak Hub 🚀</h2>
+    <p>Sistem Informasi Terpadu X TKJ 2</p>
+    <button class="menu-tiga" onclick="bukaMenuTiga()">☰</button>
+</header>
+
+<div id="layarGelap" class="overlay" onclick="tutupMenuTiga()"></div>
+<div id="menuSamping" class="sidebar">
+    <div class="sidebar-header">
+        <span>Pengaturan</span>
+        <button class="sidebar-close" onclick="tutupMenuTiga()">✖</button>
+    </div>
+    <button class="item-menu" onclick="tekanRefresh()">🔄 Muat Ulang Data</button>
+    <button class="item-menu" onclick="tutupLaluKunciSekretaris()">📋 Login Sekretaris</button>
+    <button class="item-menu" onclick="tutupLaluKunci()">💰 Login Bendahara</button>
+</div>
+
+<nav>
+    <button id="tab-dash" class="tab-link active" onclick="openTab('dashboard', this)">✨ Beranda</button>
+    <button id="tab-siswa" class="tab-link" onclick="openTab('daftarsiswa', this)">👥 Siswa</button>
+    <button id="tab-sek" class="tab-link" onclick="openTab('sekretaris', this)">📝 Absen</button>
+    <button id="tab-ben" class="tab-link" onclick="openTab('bendahara', this)">💰 Kas</button>
+</nav>
+
+<div class="container">
+        <div id="dashboard" class="section active">
+        <div class="card">
+            <h3>Halo, Pengurus Kelas! 👋</h3>
+            <div class="grid-2">
+                <div class="stat-box stat-siswa">
+                    <div style="font-size: 12px;">Total Siswa</div>
+                    <div class="stat-val">33</div>
+                </div>
+                <div class="stat-box stat-kas">
+                    <div style="font-size: 12px;">Kas Kelas</div>
+                    <div class="stat-val" id="tampilanKas">⏳ ...</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="info-box" style="border-color: #fdcb6e;">
+            <h4 style="color: #e1b12c;">📢 Pengumuman</h4>
+            <p id="teksPengumuman" style="margin: 0; font-size: 13px;">⏳ Memuat...</p>
+        </div>
+
+        <div class="info-box" style="border-color: #ff9f43;">
+            <h4 id="judulMbg" style="color: #e67e22;">🍱 Menu MBG Hari Ini</h4>
+            <div id="kontenMbg" style="font-size: 13px; font-weight: 600;">⏳ Memuat...</div>
+            <img id="fotoMbgTampil" src="" style="width: 100%; border-radius: 8px; margin-top: 10px; display: none; object-fit: cover;">
+        </div>
+        
+        <div class="info-box" style="border-color: #ff7675;">
+            <h4 style="color: #d63031;">📅 Agenda Tugas & PR</h4>
+            <div id="kotakTugas" style="font-size: 13px;">⏳ Memuat...</div>
+        </div>
+        
+        <div class="info-box" style="border-color: #74b9ff;">
+            <h4 id="judulJadwal" style="color: #0984e3;">📚 Jadwal Pelajaran</h4>
+            <ul id="listJadwal" style="margin: 0; padding-left: 15px; font-size: 12px;"><li>⏳ Memuat...</li></ul>
+        </div>
+
+        <div class="info-box" style="border-color: #00cec9;">
+            <h4 id="judulPiket" style="color: #00b894;">🧹 Jadwal Piket</h4>
+            <ul id="listPiket" style="margin: 0; padding-left: 15px; font-size: 12px;"><li>⏳ Memuat...</li></ul>
+        </div>
+
+        <div class="custom-footer">
+            <div class="footer-sosmed">
+                <a href="https://instagram.com" target="_blank"><i class='bx bxl-instagram'></i></a>
+                <a href="https://tiktok.com" target="_blank"><i class='bx bxl-tiktok'></i></a>
+                <a href="https://smktarunabakti.sch.id/" target="_blank">
+                    <img src="https://i.postimg.cc/sXKKxx08/34830-removebg-preview.png" style="width: 26px;">
+                </a>
+            </div>
+            <div class="map-wrapper"><iframe src="https://maps.google.com/maps?q=SMK%20Taruna%20Bakti%20Kertosono&t=&z=15&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe></div>
+            <p class="footer-copyright">© 2026 X TKJ 2 SMK Taruna Bakti Kertosono.<br>
+                <a href="#" onclick="bukaModalGila('popPrivacy')">Privacy Policy</a> | <a href="#" onclick="bukaModalGila('popTerms')">Terms of Use</a>
+            </p>
+        </div>
+    </div>
+
+    <div id="popPrivacy" class="pop-modal" onclick="tutupModalLuarGila(event, 'popPrivacy')">
+        <div class="modal-card">
+            <div class="modal-head"><h3>🔒 Privacy Policy</h3><button onclick="tutupModalGila('popPrivacy')">✖</button></div>
+            <div class="modal-body"><p>Data kas, absen, dan tugas X TKJ 2 dikelola internal menggunakan enkripsi Google Workspace.</p></div>
+        </div>
+    </div>
+    <div id="popTerms" class="pop-modal" onclick="tutupModalLuarGila(event, 'popTerms')">
+        <div class="modal-card">
+            <div class="modal-head"><h3>📜 Terms of Use</h3><button onclick="tutupModalGila('popTerms')">✖</button></div>
+            <div class="modal-body"><p>Dilarang membagikan PIN. Penyalahgunaan form (Spam/Brute Force) akan dilaporkan ke Wali Kelas.</p></div>
+        </div>
+    </div>
+
+    <div id="daftarsiswa" class="section">
+        <div class="card">
+            <h3>Daftar 33 Siswa</h3>
+            <div style="overflow-x:auto;">
+                <table>
+                    <tr><th>No</th><th>Nama Lengkap</th><th>L/P</th></tr>
+                    <tr><td>1</td><td>ABY SYAHPUTRA</td><td><span class="badge-l">L</span></td></tr>
+                    <tr><td>2</td><td>AFERDO AL GAZALI</td><td><span class="badge-l">L</span></td></tr>
+                    <tr><td>3</td><td>ARDINA RANI</td><td><span class="badge-p">P</span></td></tr>
+                    <tr><td>4</td><td>ATIA ANGGRAINI</td><td><span class="badge-p">P</span></td></tr>
+                    <tr><td>5</td><td>AZRIL MUHAMMAD IYAS</td><td><span class="badge-l">L</span></td></tr>
+                    <tr><td>6</td><td>DANANG AHMAD SYAIFULLAH</td><td><span class="badge-l">L</span></td></tr>
+                    <tr><td>7</td><td>DANANG CAHYO PRAMUDIANTO</td><td><span class="badge-l">L</span></td></tr>
+                    <tr><td>8</td><td>DANI FAUZAN</td><td><span class="badge-l">L</span></td></tr>
+                    <tr><td>9</td><td>DAVA FATHONI</td><td><span class="badge-l">L</span></td></tr>
+                    <tr><td>10</td><td>DAVA PUTRA RIZKY RAMADHAN</td><td><span class="badge-l">L</span></td></tr>
+                    <tr><td>11</td><td>DAVANDO HITALLESY</td><td><span class="badge-l">L</span></td></tr>
+                    <tr><td>12</td><td>DIO MAHADIKA HADI</td><td><span class="badge-l">L</span></td></tr>
+                    <tr><td>13</td><td>DONY PUTRA PRATAMA</td><td><span class="badge-l">L</span></td></tr>
+                    <tr><td>14</td><td>ERICK FERNANDO AFAIQ SABRANA</td><td><span class="badge-l">L</span></td></tr>
+                    <tr><td>15</td><td>FAJAR NUGROHO</td><td><span class="badge-l">L</span></td></tr>
+                    <tr><td>16</td><td>FANNY NURUL ABIDAH</td><td><span class="badge-p">P</span></td></tr>
+                    <tr><td>17</td><td>FIRDA ANNISA TURROHMAH</td><td><span class="badge-p">P</span></td></tr>
+                    <tr><td>18</td><td>GALIH SYAHID MUBAROK</td><td><span class="badge-l">L</span></td></tr>
+                    <tr><td>19</td><td>HILMI WILDAN FADHLURROHMAN</td><td><span class="badge-l">L</span></td></tr>
+                    <tr><td>20</td><td>IBNATI SALSABILA LIRABIHA</td><td><span class="badge-p">P</span></td></tr>
+                    <tr><td>21</td><td>KHAEVA AMIROTUL AINI</td><td><span class="badge-p">P</span></td></tr>
+                    <tr><td>22</td><td>LATIEF AL AYUBI</td><td><span class="badge-l">L</span></td></tr>
+                    <tr><td>23</td><td>LUKMAN RUFIAT ALQOYYUM</td><td><span class="badge-l">L</span></td></tr>
+                    <tr><td>24</td><td>MOH. AFRIZAL YAZID ANNIAMI</td><td><span class="badge-l">L</span></td></tr>
+                    <tr><td>25</td><td>MOH. ULIN NUHA</td><td><span class="badge-l">L</span></td></tr>
+                    <tr><td>26</td><td>MUHAMMAD AQIL RAHMATULLAH AL AKBAR</td><td><span class="badge-l">L</span></td></tr>
+                    <tr><td>27</td><td>MUHAMMAD PUTRA RADITYA</td><td><span class="badge-l">L</span></td></tr>
+                    <tr><td>28</td><td>NUR KUMALA SARI</td><td><span class="badge-p">P</span></td></tr>
+                    <tr><td>29</td><td>REHAN ADITYA PRATAMA</td><td><span class="badge-l">L</span></td></tr>
+                    <tr><td>30</td><td>RIDHO AFRIBRYAN PRATAMA</td><td><span class="badge-l">L</span></td></tr>
+                    <tr><td>31</td><td>ROSYILA MAULANA EKA BELLA</td><td><span class="badge-p">P</span></td></tr>
+                    <tr><td>32</td><td>SAFIRA DWI ANGGITA SARI</td><td><span class="badge-p">P</span></td></tr>
+                    <tr><td>33</td><td>ZAZKIA FEBRIANI</td><td><span class="badge-p">P</span></td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="sekretaris" class="section">
+        <div class="card">
+            <h3>Absensi Kelas</h3>
+            <div style="overflow-x:auto;">
+                <table>
+                    <tr><th>Tanggal</th><th>Nama Siswa</th><th>Ket</th></tr>
+                    <tbody id="isiRiwayatAbsen"><tr><td colspan="3">⏳ Memuat...</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div id="areaRahasiaSekretaris" class="info-box" style="display: none; border-color:#0984e3;">
+            <h4 style="color: #0984e3;">📝 Form Absensi</h4>
+            <label>Tanggal</label><input type="date" id="tglAbsen">
+            <label>Nama Siswa</label>
+            <select id="namaAbsen">
+                <option value="">-- Pilih --</option>
+                <option value="ABY SYAHPUTRA">ABY SYAHPUTRA</option>
+                <option value="AFERDO AL GAZALI">AFERDO AL GAZALI</option>
+                <option value="ARDINA RANI">ARDINA RANI</option>
+                <option value="ATIA ANGGRAINI">ATIA ANGGRAINI</option>
+                <option value="AZRIL MUHAMMAD IYAS">AZRIL MUHAMMAD IYAS</option>
+                <option value="DANANG AHMAD SYAIFULLAH">DANANG AHMAD SYAIFULLAH</option>
+                <option value="DANANG CAHYO PRAMUDIANTO">DANANG CAHYO PRAMUDIANTO</option>
+                <option value="DANI FAUZAN">DANI FAUZAN</option>
+                <option value="DAVA FATHONI">DAVA FATHONI</option>
+                <option value="DAVA PUTRA RIZKY">DAVA PUTRA RIZKY</option>
+                <option value="DAVANDO HITALLESY">DAVANDO HITALLESY</option>
+                <option value="DIO MAHADIKA HADI">DIO MAHADIKA HADI</option>
+                <option value="DONY PUTRA PRATAMA">DONY PUTRA PRATAMA</option>
+                <option value="ERICK FERNANDO">ERICK FERNANDO</option>
+                <option value="FAJAR NUGROHO">FAJAR NUGROHO</option>
+                <option value="FANNY NURUL">FANNY NURUL</option>
+                <option value="FIRDA ANNISA">FIRDA ANNISA</option>
+                <option value="GALIH SYAHID">GALIH SYAHID</option>
+                <option value="HILMI WILDAN">HILMI WILDAN</option>
+                <option value="IBNATI SALSABILA">IBNATI SALSABILA</option>
+                <option value="KHAEVA AMIROTUL">KHAEVA AMIROTUL</option>
+                <option value="LATIEF AL AYUBI">LATIEF AL AYUBI</option>
+                <option value="LUKMAN RUFIAT">LUKMAN RUFIAT</option>
+                <option value="MOH. AFRIZAL">MOH. AFRIZAL</option>
+                <option value="MOH. ULIN NUHA">MOH. ULIN NUHA</option>
+                <option value="MUHAMMAD AQIL">MUHAMMAD AQIL</option>
+                <option value="MUHAMMAD PUTRA">MUHAMMAD PUTRA</option>
+                <option value="NUR KUMALA SARI">NUR KUMALA SARI</option>
+                <option value="REHAN ADITYA">REHAN ADITYA</option>
+                <option value="RIDHO AFRIBRYAN">RIDHO AFRIBRYAN</option>
+                <option value="ROSYILA MAULANA">ROSYILA MAULANA</option>
+                <option value="SAFIRA DWI">SAFIRA DWI</option>
+                <option value="ZAZKIA FEBRIANI">ZAZKIA FEBRIANI</option>
+            </select>
+            <label>Ket</label>
+            <select id="ketAbsen"><option value="Sakit">Sakit</option><option value="Izin">Izin</option><option value="Alpa">Alpa</option></select>
+            <button id="btnAbsen" class="btn-submit" onclick="kirimForm('Absen')">Kirim Absen</button>
+            
+            <h4 style="color: #ff9f43; margin-top:25px;">🍱 Form Menu MBG Harian</h4>
+            <label>Menu Makanan</label><input type="text" id="namaMbgBaru">
+            <label>Foto Menu</label><input type="file" id="fileFotoMbg" accept="image/*">
+            <button id="btnMbg" class="btn-submit" style="background: #ffb142;" onclick="kirimFormMbg()">Upload MBG</button>
+
+            <h4 style="color: #e84393; margin-top:25px;">📌 Form Tugas Baru</h4>
+            <label>Mapel</label><input type="text" id="mapelTugas">
+            <label>Tugas</label><input type="text" id="detailTugas">
+            <label>Deadline</label><input type="date" id="tenggatTugas">
+            <button id="btnTugas" class="btn-submit" style="background: #e84393;" onclick="kirimForm('Tugas')">Simpan Tugas</button>
+            
+            <h4 style="color: #e17055; margin-top:25px;">📢 Pengumuman</h4>
+            <input type="text" id="isiPengumumanBaru">
+            <button id="btnPengumuman" class="btn-submit" style="background: #e17055;" onclick="kirimForm('Pengumuman')">Kirim Info</button>
+        </div>
+    </div>
+
+    <div id="bendahara" class="section">
+        <div class="card">
+            <h3>Riwayat Kas</h3>
+            <div style="overflow-x:auto;">
+                <table>
+                    <tr><th>Tanggal</th><th>Keterangan</th><th>Nominal</th></tr>
+                    <tbody id="isiRiwayat"><tr><td colspan="3">⏳ Memuat...</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div id="areaRahasia" class="info-box" style="display: none; border-color:#00b894;">
+            <h4 style="color: #00b894;">💼 Form Input Kas</h4>
+            <label>Tanggal</label><input type="date" id="tglKas">
+            <label>Jenis</label><select id="jenisKas"><option value="Masuk">Masuk (+)</option><option value="Keluar">Keluar (-)</option></select>
+            <label>Keperluan</label><input type="text" id="ketKas">
+            <label>Nominal (Rp)</label><input type="number" id="nomKas">
+            <button id="btnKas" class="btn-submit" style="background: #00b894;" onclick="kirimForm('Kas')">Simpan Kas</button>
+        </div>
+    </div>
+</div>
+<script>
+    // MASUKKAN LINK GOOGLE APPS SCRIPT KAMU DI SINI
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxtO7UgLgYyStFHf9rMxz0StBtkO9FDEBII4Aa2S4yXWg4bk3QrbFIM4NLzVj0EQ8RUTA/exec";
+
+    function bukaModalGila(id) { document.getElementById(id).style.display = 'flex'; }
+    function tutupModalGila(id) { document.getElementById(id).style.display = 'none'; }
+    function tutupModalLuarGila(e, id) { if (e.target.className === 'pop-modal') document.getElementById(id).style.display = 'none'; }
+    function bukaMenuTiga() { document.getElementById('menuSamping').style.transform = 'translateX(0)'; document.getElementById('layarGelap').style.display = 'block'; }
+    function tutupMenuTiga() { document.getElementById('menuSamping').style.transform = 'translateX(100%)'; setTimeout(() => document.getElementById('layarGelap').style.display = 'none', 300); }
+    function tekanRefresh() { tutupMenuTiga(); muatDataRealtime(); }
+
+    function openTab(id, el) {
+        let sec = document.getElementsByClassName('section'); for(let i=0; i<sec.length; i++) sec[i].classList.remove('active');
+        let tab = document.getElementsByClassName('tab-link'); for(let i=0; i<tab.length; i++) tab[i].classList.remove('active');
+        setTimeout(() => document.getElementById(id).classList.add('active'), 10);
+        el.classList.add('active'); tutupMenuTiga();
+    }
+
+    function tutupLaluKunci() { tutupMenuTiga(); openTab('bendahara', document.getElementById('tab-ben')); setTimeout(()=> { let p = prompt("PIN Bendahara:"); if(p==="12345") document.getElementById('areaRahasia').style.display = 'block'; else if(p) alert("Salah!"); }, 400); }
+    function tutupLaluKunciSekretaris() { tutupMenuTiga(); openTab('sekretaris', document.getElementById('tab-sek')); setTimeout(()=> { let p = prompt("PIN Sekretaris:"); if(p==="54321") document.getElementById('areaRahasiaSekretaris').style.display = 'block'; else if(p) alert("Salah!"); }, 400); }
+
+    function aturJadwalOtomatis() {
+        const h = new Date().getDay(); const hari = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+        const jdw = { 
+            1: "<li>07.00 - 08.20 : Upacara</li><li>08.20 - 09.40 : IPAS</li><li>10.00 - 11.20 : Seni Budaya</li><li>11.20 - 13.10 : B. Inggris</li><li>13.10 - 13.50 : Mulok</li>", 
+            2: "<li>07.00 - 08.20 : PJOK</li><li>08.20 - 09.40 : Informatika</li><li>10.00 - 11.20 : Matematika</li><li>11.20 - 13.10 : Sejarah</li><li>13.10 - 13.50 : PJOK</li>", 
+            3: "<li>07.00 - 08.20 : KKA</li><li>08.20 - 13.10 : DPK 1</li><li>13.10 - 13.50 : PAI</li>", 
+            4: "<li>07.00 - 08.20 : Informatika</li><li>08.20 - 09.40 : B. Inggris</li><li>10.00 - 12.00 : B. Indonesia</li><li>12.30 - 13.50 : Matematika</li>", 
+            5: "<li>07.00 - 08.20 : PPKN</li><li>08.20 - 09.40 : IPAS</li><li>10.00 - 10.40 : B. Indonesia</li>", 
+            6: "<li>07.00 - 11.20 : DPK 2</li><li>11.20 - 13.10 : PAI</li>", 
+            0: "<li>🎉 Libur!</li>" 
+        };
+        const pkt = { 
+            1: "<li>Aby</li><li>Aferdo</li><li>Ulin</li><li>Rosyila</li><li>Zaskia</li>", 
+            2: "<li>Ardina</li><li>Atia</li><li>Azril</li><li>Ridho</li><li>Rehan</li><li>Putra</li>", 
+            3: "<li>Danang A</li><li>Danang C</li><li>Kumala</li><li>Davando</li><li>Safirda</li>", 
+            4: "<li>Dani F</li><li>Dava F</li><li>Dava P</li><li>Billa</li><li>Dio</li><li>Eva</li>", 
+            5: "<li>Afrizal</li><li>Lukman</li><li>Erick</li><li>Hilmi</li><li>Latif</li><li>Dony</li>", 
+            6: "<li>Fajar</li><li>Fanny</li><li>Galih</li><li>Firda</li><li>Aqil</li>", 
+            0: "<li>🎉 Libur!</li>" 
+        };
+        document.getElementById('judulJadwal').innerText = "📚 Jadwal " + hari[h]; document.getElementById('listJadwal').innerHTML = jdw[h];
+        document.getElementById('judulPiket').innerText = "🧹 Piket " + hari[h]; document.getElementById('listPiket').innerHTML = pkt[h];
+        document.getElementById('judulMbg').innerText = "🍱 MBG Hari " + hari[h];
+    }
+
+    function muatDataRealtime() {
+        fetch(SCRIPT_URL)
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById('tampilanKas').innerText = "Rp " + data.totalKas.toLocaleString('id-ID');
+            document.getElementById('teksPengumuman').innerText = data.pengumuman;
+            document.getElementById('kontenMbg').innerHTML = data.menuMbg;
+            
+            let img = document.getElementById('fotoMbgTampil');
+            if (data.fotoMbg && data.fotoMbg.includes("http")) { img.src = data.fotoMbg; img.style.display = 'block'; } else { img.style.display = 'none'; }
+
+            document.getElementById('isiRiwayat').innerHTML = (data.riwayat.length > 0) ? data.riwayat.map(b => `<tr><td>${b[0]}</td><td>${b[1]}</td><td style="color:${b[2]<0?'#d63031':'#00b894'}; font-weight:bold;">Rp ${Number(b[2]).toLocaleString('id-ID')}</td></tr>`).join('') : '<tr><td colspan="3">Kosong</td></tr>';
+            document.getElementById('isiRiwayatAbsen').innerHTML = (data.riwayatAbsen.length > 0) ? data.riwayatAbsen.map(b => `<tr><td>${b[0]}</td><td>${b[1]}</td><td style="color:#d63031; font-weight:bold;">${b[2]}</td></tr>`).join('') : '<tr><td colspan="3">Kosong</td></tr>';
+            document.getElementById('kotakTugas').innerHTML = (data.daftarTugas.length > 0) ? data.daftarTugas.map(b => `<div style="padding:10px; border-left:3px solid #e84393; margin-bottom:8px; background:rgba(255,255,255,0.5);"><strong>[${b[1]}]</strong> ${b[2]}<br><small style="color:red;">Deadline: ${b[0]}</small></div>`).join('') : 'Aman! Tidak ada tugas.';
+        }).catch(err => console.log(err));
+    }
+
+    // FUNGSI UTAMA: Kompres Foto Otomatis Sebelum Dikirim
+    function kirimFormMbg() {
+        let n = document.getElementById('namaMbgBaru').value; let f = document.getElementById('fileFotoMbg');
+        if(!n) return alert("Isi nama menu!");
+        let btn = document.getElementById('btnMbg'); btn.innerText = "Mengompres & Upload..."; btn.disabled = true;
+
+        if (f.files.length > 0) {
+            let file = f.files[0];
+            let reader = new FileReader();
+            reader.onload = function(event) {
+                let img = new Image();
+                img.onload = function() {
+                    // Membuat Canvas untuk menggambar ulang foto dengan ukuran lebih kecil
+                    let canvas = document.createElement('canvas');
+                    let max_size = 800; // Ukuran lebar/tinggi maksimal foto hasil kompresi
+                    let width = img.width; let height = img.height;
+
+                    if (width > height) { if (width > max_size) { height *= max_size / width; width = max_size; } } 
+                    else { if (height > max_size) { width *= max_size / height; height = max_size; } }
+
+                    canvas.width = width; canvas.height = height;
+                    let ctx = canvas.getContext('2array' in window ? '2d' : '2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    // Mengubah gambar canvas menjadi Base64 string dengan kualitas 0.7 (70%)
+                    let compressedBase64 = canvas.toDataURL('image/jpeg', 0.7).split(',')[1];
+                    
+                    eksekusiFetch({action:"updateMBG", menu:n, imageBlob:compressedBase64, mimeType:"image/jpeg", fileName:"kompresi_" + file.name}, btn, 'Upload MBG');
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        } else { 
+            eksekusiFetch({action:"updateMBG", menu:n, imageBlob:"", mimeType:"", fileName:""}, btn, 'Upload MBG'); 
+        }
+    }
+
+    function kirimForm(target) {
+        let p = {}; let bId = target==='Absen'?'btnAbsen':(target==='Tugas'?'btnTugas':(target==='Pengumuman'?'btnPengumuman':'btnKas'));
+        if(target==='Absen'){ let t=document.getElementById('tglAbsen').value, n=document.getElementById('namaAbsen').value, k=document.getElementById('ketAbsen').value; if(!t||!n) return alert("Isi lengkap!"); p={type:"SIMPAN", sheetName:"Absen", data:[t,n,k]}; }
+        else if(target==='Tugas'){ let t=document.getElementById('tenggatTugas').value, m=document.getElementById('mapelTugas').value, d=document.getElementById('detailTugas').value; if(!t||!m||!d) return alert("Isi lengkap!"); p={type:"SIMPAN", sheetName:"Tugas", data:[t,m,d]}; }
+        else if(target==='Pengumuman'){ let i=document.getElementById('isiPengumumanBaru').value; if(!i) return alert("Isi teksnya!"); p={action:"updatePengumuman", text:i}; }
+        else { let t=document.getElementById('tglKas').value, j=document.getElementById('jenisKas').value, k=document.getElementById('ketKas').value, n=document.getElementById('nomKas').value; if(!t||!k||!n) return alert("Isi lengkap!"); if(j==='Keluar') n=-Math.abs(n); p={type:"SIMPAN", sheetName:"Kas", data:[t,`[${j}] ${k}`,Number(n)]}; }
+
+        let btn = document.getElementById(bId); btn.innerText = "Mengirim..."; btn.disabled = true;
+        eksekusiFetch(p, btn, target==='Absen'?'Kirim Absen':(target==='Tugas'?'Simpan Tugas':(target==='Pengumuman'?'Kirim Info':'Simpan Kas')));
+    }
+
+    function eksekusiFetch(payload, btn, teksAsli) {
+        fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(payload) })
+        .then(() => { alert("Sukses!"); btn.innerText = teksAsli; btn.disabled = false; setTimeout(muatDataRealtime, 2000); })
+        .catch(() => { alert("Gagal!"); btn.innerText = teksAsli; btn.disabled = false; });
+    }
+
+    window.onload = function() {
+        let t = new Date().toISOString().split('T')[0]; document.getElementById('tglAbsen').value = t; document.getElementById('tglKas').value = t; document.getElementById('tenggatTugas').value = t;
+        aturJadwalOtomatis(); muatDataRealtime();
+    };
+</script>
+</body>
+</html>
